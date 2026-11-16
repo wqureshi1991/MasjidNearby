@@ -37,9 +37,11 @@ struct FirestoreMasjidRepository: MasjidRepository {
     }
 
     func updateMasjid(_ masjid: Masjid, with draft: MasjidDraft) async throws -> Masjid {
-        guard let updated = draft.makeMasjid(id: masjid.id, isVerified: masjid.isVerified) else {
+        guard var updated = draft.makeMasjid(id: masjid.id, isVerified: masjid.isVerified) else {
             throw RepositoryError.invalidData("the masjid details are incomplete")
         }
+        // The form doesn't edit the photo, so keep the one the masjid has.
+        updated.photoURL = masjid.photoURL
         var data = MasjidDTO.data(for: updated)
         data[MasjidDTO.Key.updatedAt] = FieldValue.serverTimestamp()
         let fields = data

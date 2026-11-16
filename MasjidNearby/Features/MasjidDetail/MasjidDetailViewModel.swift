@@ -151,6 +151,17 @@ final class MasjidDetailViewModel {
         return upcoming.prayer == prayer
     }
 
+    /// What VoiceOver reads for a row of today's schedule, e.g.
+    /// "Fajr, adhan 5:53 AM, iqamah 6:15 AM, next prayer".
+    func scheduleRowAccessibilityLabel(name: String, time: PrayerTime, isNext: Bool) -> String {
+        var parts = [name, "adhan \(formatted(time.adhan))"]
+        parts.append(time.iqamah.map { "iqamah \(formatted($0))" } ?? "no iqamah time")
+        if isNext {
+            parts.append("next prayer")
+        }
+        return parts.joined(separator: ", ")
+    }
+
     func todayFooter(for today: DailyPrayerTimes) -> String {
         if today.source == .calculated {
             return "This masjid hasn't published today's times. These are calculated for its location, without iqamah."

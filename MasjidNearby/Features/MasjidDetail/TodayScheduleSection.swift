@@ -10,7 +10,7 @@ struct TodayScheduleSection: View {
         Section {
             PrayerScheduleRow(name: Prayer.fajr.displayName, time: today.fajr, viewModel: viewModel,
                               isNext: viewModel.isNext(.fajr, upcoming: upcoming))
-            HStack {
+            AdaptiveStack {
                 Text("Sunrise")
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -18,6 +18,7 @@ struct TodayScheduleSection: View {
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
+            .accessibilityElement(children: .combine)
             ForEach([Prayer.dhuhr, .asr, .maghrib, .isha], id: \.self) { prayer in
                 PrayerScheduleRow(name: prayer.displayName, time: today[prayer], viewModel: viewModel,
                                   isNext: viewModel.isNext(prayer, upcoming: upcoming))

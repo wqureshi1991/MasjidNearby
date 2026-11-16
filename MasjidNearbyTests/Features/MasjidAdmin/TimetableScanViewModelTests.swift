@@ -140,4 +140,13 @@ struct TimetableScanViewModelTests {
         viewModel.layout = .adhanWithSunrise
         #expect(viewModel.days.count == 5)
     }
+
+    @Test func scannedRowsNameEachPrayerForVoiceOver() async {
+        let viewModel = makeViewModel()
+        await viewModel.scan(imageData: Data())
+
+        #expect(viewModel.days[0].adhanSummary == "05:42  12:57  16:17  18:49  20:01")
+        #expect(viewModel.days[0].adhanAccessibilitySummary
+            == "Fajr 05:42, Dhuhr 12:57, Asr 16:17, Maghrib 18:49, Isha 20:01")
+    }
 }

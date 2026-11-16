@@ -23,6 +23,16 @@ final class TimetableScanViewModel {
         }
 
         var needsReview: Bool { !flagged.isEmpty || !issues.isEmpty }
+
+        /// The adhan times in prayer order, for the row's summary line.
+        var adhanSummary: String {
+            Prayer.allCases.map { times[$0].adhan.description }.joined(separator: "  ")
+        }
+
+        /// The summary line as VoiceOver should read it, with each prayer's name.
+        var adhanAccessibilitySummary: String {
+            Prayer.allCases.map { "\($0.displayName) \(times[$0].adhan.description)" }.joined(separator: ", ")
+        }
     }
 
     static let monthCount = 3

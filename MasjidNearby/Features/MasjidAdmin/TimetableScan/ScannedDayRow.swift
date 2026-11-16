@@ -1,4 +1,3 @@
-import PhotosUI
 import SwiftUI
 
 struct ScannedDayRow: View {
@@ -6,13 +5,14 @@ struct ScannedDayRow: View {
     let day: TimetableScanViewModel.ScannedDay
 
     var body: some View {
-        HStack {
+        AdaptiveStack {
             VStack(alignment: .leading) {
                 Text(title)
                     .font(.headline)
-                Text(Prayer.allCases.map { day.times[$0].adhan.description }.joined(separator: "  "))
+                Text(day.adhanSummary)
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                    .accessibilityLabel(day.adhanAccessibilitySummary)
             }
             Spacer()
             if !day.isIncluded {

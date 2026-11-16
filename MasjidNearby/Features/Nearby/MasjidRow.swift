@@ -4,7 +4,7 @@ struct MasjidRow: View {
     let item: NearbyMasjidsViewModel.Item
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        AdaptiveStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading) {
                 Text(item.masjid.name)
                     .font(.headline)

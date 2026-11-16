@@ -57,4 +57,15 @@ struct MasjidDTOTests {
         data["asr"] = ["adhan": "25:00"]
         #expect(throws: RepositoryError.self) { try ScheduleDayDTO.times(from: data) }
     }
+
+    @Test func roundTripsAPhotoAndToleratesItsAbsence() throws {
+        var masjid = Fixtures.masjid(isVerified: true)
+        masjid.photoURL = URL(string: "https://example.com/masjid.jpg")
+        var data = MasjidDTO.data(for: masjid)
+        data[MasjidDTO.Key.verified] = true
+
+        #expect(data[MasjidDTO.Key.photoURL] as? String == "https://example.com/masjid.jpg")
+        #expect(try MasjidDTO.masjid(id: "m1", data: data) == masjid)
+        #expect(MasjidDTO.data(for: Fixtures.masjid())[MasjidDTO.Key.photoURL] == nil)
+    }
 }

@@ -6,6 +6,9 @@ struct MasjidDetailHeaderSection: View {
 
     var body: some View {
         Section {
+            if let photoURL = viewModel.masjid.photoURL {
+                MasjidPhoto(url: photoURL, masjidName: viewModel.masjid.name)
+            }
             VStack(alignment: .leading) {
                 Text(viewModel.masjid.name)
                     .font(.title3.bold())

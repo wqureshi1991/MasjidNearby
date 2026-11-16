@@ -6,7 +6,7 @@ struct FavoriteRow: View {
     let formatted: @MainActor (Date) -> String
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
+        AdaptiveStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading) {
                 Text(item.masjid.name)
                     .font(.headline)
@@ -29,6 +29,8 @@ struct FavoriteRow: View {
                         .font(.subheadline.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Next prayer \(upcoming.prayer.displayName) at \(formatted(upcoming.adhan))")
             } else if item.today != nil {
                 Text("Isha has passed")
                     .font(.subheadline)

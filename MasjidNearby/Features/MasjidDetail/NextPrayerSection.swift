@@ -7,7 +7,7 @@ struct NextPrayerSection: View {
 
     var body: some View {
         Section("Next Prayer") {
-            HStack(alignment: .firstTextBaseline) {
+            AdaptiveStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading) {
                     Text(upcoming.isTomorrow ? "\(upcoming.prayer.displayName) (tomorrow)" : upcoming.prayer.displayName)
                         .font(.title2.bold())

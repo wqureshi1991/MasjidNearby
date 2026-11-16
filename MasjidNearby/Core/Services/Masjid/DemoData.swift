@@ -1,7 +1,8 @@
 import Foundation
 
-/// Clearly-labelled sample masjids around San Jose, so the user side can be demoed
-/// before Firebase is connected. Used only when `GoogleService-Info.plist` is missing.
+/// Masjids for demoing the user side before Firebase is connected: clearly labelled samples
+/// around San Jose, plus one real listing. Used only when `GoogleService-Info.plist` is
+/// missing, so App Store users never see it.
 enum DemoData {
     static func repository(now: Date = Date()) -> MockMasjidRepository {
         let timeZone = TimeZone(identifier: "America/Los_Angeles") ?? .current
@@ -31,10 +32,29 @@ enum DemoData {
         }
 
         return MockMasjidRepository(
-            masjids: [downtown, santaClara, milpitas],
+            masjids: [downtown, santaClara, milpitas, tuscaloosa],
             published: [downtown.id: published]
         )
     }
+
+    /// The Islamic Society of Tuscaloosa, with the details on istuscaloosa.org. Its site lists no
+    /// daily times, so the app shows calculated ones, as it would for the real listing.
+    /// For its photo, add one the masjid has approved as `DemoPhotos/istuscaloosa.jpg` next to
+    /// this file; that folder is kept out of git.
+    static let tuscaloosa = Masjid(
+        id: "demo-istuscaloosa",
+        name: "Islamic Society of Tuscaloosa",
+        address: "1416 Paul W Bryant Dr, Tuscaloosa, AL 35401",
+        coordinates: Coordinates(latitude: 33.2106, longitude: -87.5537),
+        timeZoneIdentifier: "America/Chicago",
+        calculation: CalculationParameters(method: .isna),
+        jumuah: [
+            JumuahSlot(khutbah: WallClockTime(wrappingMinutesSinceMidnight: 13 * 60),
+                       iqamah: WallClockTime(wrappingMinutesSinceMidnight: 13 * 60 + 30)),
+        ],
+        isVerified: true,
+        photoURL: Bundle.main.url(forResource: "istuscaloosa", withExtension: "jpg")
+    )
 
     private static func masjid(id: String, name: String, address: String,
                                latitude: Double, longitude: Double) -> Masjid {

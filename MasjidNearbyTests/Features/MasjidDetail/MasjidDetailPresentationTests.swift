@@ -27,4 +27,17 @@ struct MasjidDetailPresentationTests {
         #expect(viewModel.todayFooter(for: Fixtures.times(on: "2026-10-21", source: .manual))
             == "Times are in America/Los_Angeles.")
     }
+
+    @Test func scheduleRowsTellVoiceOverWhichTimeIsWhich() {
+        let fajr = PrayerTime(adhan: Fixtures.time("05:53"), iqamah: Fixtures.time("06:15"))
+        let label = viewModel.scheduleRowAccessibilityLabel(name: "Fajr", time: fajr, isNext: true)
+
+        #expect(label.hasPrefix("Fajr, adhan "))
+        #expect(label.contains(", iqamah "))
+        #expect(label.hasSuffix(", next prayer"))
+
+        let dhuhr = viewModel.scheduleRowAccessibilityLabel(name: "Dhuhr", time: PrayerTime(adhan: Fixtures.time("12:57")),
+                                                            isNext: false)
+        #expect(dhuhr.hasSuffix(", no iqamah time"))
+    }
 }

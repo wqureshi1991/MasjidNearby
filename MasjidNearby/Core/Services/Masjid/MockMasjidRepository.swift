@@ -39,9 +39,11 @@ actor MockMasjidRepository: MasjidRepository {
     func updateMasjid(_ masjid: Masjid, with draft: MasjidDraft) throws -> Masjid {
         try throwInjectedError()
         guard masjids[masjid.id] != nil else { throw RepositoryError.notFound }
-        guard let updated = draft.makeMasjid(id: masjid.id, isVerified: masjid.isVerified) else {
+        guard var updated = draft.makeMasjid(id: masjid.id, isVerified: masjid.isVerified) else {
             throw RepositoryError.invalidData("the masjid details are incomplete")
         }
+        // The form doesn't edit the photo, so keep the one the masjid has.
+        updated.photoURL = masjid.photoURL
         masjids[masjid.id] = updated
         return updated
     }

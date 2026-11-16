@@ -9,3 +9,6 @@ GoogleService-Info*.plist
 # Firestore rules tests
 node_modules/
 firestore-debug.log
+
+# Demo masjid photos: add only with the masjid's permission
+MasjidNearby/Core/Services/Masjid/DemoPhotos/

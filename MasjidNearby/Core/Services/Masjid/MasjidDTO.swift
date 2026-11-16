@@ -22,11 +22,12 @@ enum MasjidDTO {
         static let verified = "verified"
         static let createdAt = "createdAt"
         static let updatedAt = "updatedAt"
+        static let photoURL = "photoURL"
     }
 
     /// The editable details of `masjid`.
     static func data(for masjid: Masjid) -> [String: Any] {
-        [
+        var data: [String: Any] = [
             Key.name: masjid.name,
             Key.address: masjid.address,
             Key.latitude: masjid.coordinates.latitude,
@@ -44,6 +45,10 @@ enum MasjidDTO {
                 return entry
             },
         ]
+        if let photoURL = masjid.photoURL {
+            data[Key.photoURL] = photoURL.absoluteString
+        }
+        return data
     }
 
     static func masjid(id: String, data: [String: Any]) throws -> Masjid {
@@ -78,7 +83,8 @@ enum MasjidDTO {
             timeZoneIdentifier: timeZone,
             calculation: CalculationParameters(method: method, asrMadhab: madhab, highLatitudeRule: rule),
             jumuah: jumuah,
-            isVerified: data[Key.verified] as? Bool ?? false
+            isVerified: data[Key.verified] as? Bool ?? false,
+            photoURL: (data[Key.photoURL] as? String).flatMap { URL(string: $0) }
         )
     }
 }

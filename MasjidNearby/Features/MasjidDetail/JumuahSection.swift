@@ -7,7 +7,7 @@ struct JumuahSection: View {
     var body: some View {
         Section("Jumu'ah") {
             ForEach(viewModel.masjid.jumuah.enumerated(), id: \.offset) { _, slot in
-                HStack {
+                AdaptiveStack {
                     Text("Khutbah \(viewModel.formatted(slot.khutbah))")
                     Spacer()
                     if let iqamah = slot.iqamah {
@@ -15,6 +15,7 @@ struct JumuahSection: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                .accessibilityElement(children: .combine)
             }
         }
     }
