@@ -9,6 +9,7 @@ final class MasjidAdminCoordinator {
         case editMasjid(Masjid)
         case schedule(Masjid)
         case scanTimetable(Masjid)
+        case photo(Masjid)
     }
 
     var path: [Route] = []
@@ -35,6 +36,9 @@ final class MasjidAdminCoordinator {
         }
         home.onScanTimetable = { [weak self] masjid in
             self?.path.append(.scanTimetable(masjid))
+        }
+        home.onEditPhoto = { [weak self] masjid in
+            self?.path.append(.photo(masjid))
         }
     }
 
@@ -69,6 +73,19 @@ final class MasjidAdminCoordinator {
         )
         viewModel.onFinished = { [weak self] in
             self?.path.removeAll()
+        }
+        return viewModel
+    }
+
+    func makePhotoViewModel(for masjid: Masjid) -> MasjidPhotoViewModel {
+        let viewModel = MasjidPhotoViewModel(
+            masjid: masjid,
+            repository: dependencies.masjidRepository,
+            photoStore: dependencies.photoStore
+        )
+        // Stay on the photo screen so the admin sees the result; just keep home up to date.
+        viewModel.onSaved = { [weak self] masjid in
+            self?.home.show(masjid)
         }
         return viewModel
     }

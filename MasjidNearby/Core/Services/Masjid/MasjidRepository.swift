@@ -19,4 +19,7 @@ protocol MasjidRepository: Sendable {
 
     /// Writes all `days` in one batch, replacing any existing schedule for those days.
     func publish(_ days: [DailyPrayerTimes], masjidID: String) async throws
+
+    /// Sets or, with nil, clears the masjid's photo.
+    func setPhotoURL(_ url: URL?, masjidID: String) async throws
 }

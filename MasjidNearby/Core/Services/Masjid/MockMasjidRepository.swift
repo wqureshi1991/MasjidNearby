@@ -48,6 +48,12 @@ actor MockMasjidRepository: MasjidRepository {
         return updated
     }
 
+    func setPhotoURL(_ url: URL?, masjidID: String) throws {
+        try throwInjectedError()
+        guard masjids[masjidID] != nil else { throw RepositoryError.notFound }
+        masjids[masjidID]?.photoURL = url
+    }
+
     func verifiedMasjids(near center: Coordinates, radiusMeters: Double) throws -> [Masjid] {
         try throwInjectedError()
         return masjids.values

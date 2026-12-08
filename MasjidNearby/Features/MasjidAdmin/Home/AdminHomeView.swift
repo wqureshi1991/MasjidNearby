@@ -50,6 +50,9 @@ struct AdminHomeView: View {
                     Button("Edit Masjid Details") {
                         viewModel.editDetails()
                     }
+                    Button(masjid.photoURL == nil ? "Add Masjid Photo" : "Change Masjid Photo") {
+                        viewModel.editPhoto()
+                    }
                 }
             }
         }

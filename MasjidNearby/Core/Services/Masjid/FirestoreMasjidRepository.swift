@@ -106,6 +106,17 @@ struct FirestoreMasjidRepository: MasjidRepository {
         }
     }
 
+    func setPhotoURL(_ url: URL?, masjidID: String) async throws {
+        let fields: [String: Any] = [
+            MasjidDTO.Key.photoURL: url?.absoluteString ?? FieldValue.delete(),
+            MasjidDTO.Key.updatedAt: FieldValue.serverTimestamp(),
+        ]
+        let reference = Self.masjids.document(masjidID)
+        try await Self.write { completion in
+            reference.updateData(fields, completion: completion)
+        }
+    }
+
     // MARK: - Private
 
     private static var masjids: CollectionReference {

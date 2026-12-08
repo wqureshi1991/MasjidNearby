@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Deploy with `firebase deploy --only storage`.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isMasjidAdmin(masjidID) {
+      return request.auth != null
+        && request.auth.uid in firestore.get(/databases/(default)/documents/masjids/$(masjidID)).data.adminUIDs;
+    }
+
+    // One photo per masjid. The app shows it through its download URL.
+    match /masjids/{masjidID}/photo.jpg {
+      allow read: if true;
+
+      // Only the masjid's admins upload: a JPEG under 2 MB (the app sends about 300 KB).
+      allow create, update: if isMasjidAdmin(masjidID)
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+
+      allow delete: if isMasjidAdmin(masjidID);
+    }
+
+    // Everything else is closed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

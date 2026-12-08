@@ -11,6 +11,7 @@ final class AdminHomeViewModel {
     @ObservationIgnored var onEditDetails: (@MainActor (Masjid) -> Void)?
     @ObservationIgnored var onEditSchedule: (@MainActor (Masjid) -> Void)?
     @ObservationIgnored var onScanTimetable: (@MainActor (Masjid) -> Void)?
+    @ObservationIgnored var onEditPhoto: (@MainActor (Masjid) -> Void)?
 
     private let adminUID: String
     private let repository: any MasjidRepository
@@ -62,5 +63,10 @@ final class AdminHomeViewModel {
     func scanTimetable() {
         guard let masjid else { return }
         onScanTimetable?(masjid)
+    }
+
+    func editPhoto() {
+        guard let masjid else { return }
+        onEditPhoto?(masjid)
     }
 }

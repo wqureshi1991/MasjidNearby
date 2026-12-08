@@ -4,7 +4,7 @@ import { after, beforeEach, describe, test } from "node:test";
 import { readFileSync } from "node:fs";
 import { assertFails, assertSucceeds, initializeTestEnvironment } from "@firebase/rules-unit-testing";
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where,
+  collection, deleteDoc, deleteField, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where,
 } from "firebase/firestore";
 
 const testEnv = await initializeTestEnvironment({
@@ -138,6 +138,14 @@ describe("masjids", () => {
     await assertSucceeds(updateDoc(masjid, { name: "Masjid An-Noor", updatedAt: serverTimestamp() }));
     await assertFails(updateDoc(masjid, { verified: true }));
     await assertFails(updateDoc(masjid, { adminUIDs: ["admin1", "bob"] }));
+  });
+
+  test("its admin can set and clear the photo", async () => {
+    await seedMasjid();
+    const masjid = doc(db("admin1"), "masjids/m1");
+    await assertSucceeds(updateDoc(masjid, { photoURL: "https://example.com/photo.jpg", updatedAt: serverTimestamp() }));
+    await assertSucceeds(updateDoc(masjid, { photoURL: deleteField(), updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(db("bob"), "masjids/m1"), { photoURL: "https://example.com/other.jpg" }));
   });
 
   test("nobody else can edit, and nobody can delete", async () => {

@@ -10,6 +10,7 @@ struct AppDependencies: Sendable {
     let prayerTimeCalculator: any PrayerTimeCalculator
     let offlineStore: any OfflineStore
     let textRecognizer: any TextRecognizer
+    let photoStore: any MasjidPhotoStore
     let notificationScheduler: any NotificationScheduler
     let alertSettingsStore: any PrayerAlertSettingsStore
 
@@ -20,6 +21,7 @@ struct AppDependencies: Sendable {
          prayerTimeCalculator: any PrayerTimeCalculator = AstronomicalPrayerTimeCalculator(),
          offlineStore: any OfflineStore = InMemoryOfflineStore(),
          textRecognizer: any TextRecognizer = VisionTextRecognizer(),
+         photoStore: any MasjidPhotoStore = LocalMasjidPhotoStore(),
          notificationScheduler: any NotificationScheduler = MockNotificationScheduler(),
          alertSettingsStore: any PrayerAlertSettingsStore = InMemoryPrayerAlertSettingsStore()) {
         self.authService = authService
@@ -29,6 +31,7 @@ struct AppDependencies: Sendable {
         self.prayerTimeCalculator = prayerTimeCalculator
         self.offlineStore = offlineStore
         self.textRecognizer = textRecognizer
+        self.photoStore = photoStore
         self.notificationScheduler = notificationScheduler
         self.alertSettingsStore = alertSettingsStore
     }
@@ -54,6 +57,7 @@ struct AppDependencies: Sendable {
             addressSearch: MapKitAddressSearchService(),
             locationService: CoreLocationService(),
             offlineStore: SwiftDataOfflineStore.makeDefault(),
+            photoStore: FirebaseMasjidPhotoStore(),
             notificationScheduler: UserNotificationScheduler(),
             alertSettingsStore: UserDefaultsPrayerAlertSettingsStore()
         )

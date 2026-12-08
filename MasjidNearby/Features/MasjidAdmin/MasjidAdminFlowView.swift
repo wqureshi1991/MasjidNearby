@@ -21,6 +21,8 @@ struct MasjidAdminFlowView: View {
                         ScheduleEditorView(viewModel: coordinator.makeScheduleEditorViewModel(for: masjid))
                     case .scanTimetable(let masjid):
                         TimetableScanView(viewModel: coordinator.makeTimetableScanViewModel(for: masjid))
+                    case .photo(let masjid):
+                        MasjidPhotoView(viewModel: coordinator.makePhotoViewModel(for: masjid))
                     }
                 }
         }
