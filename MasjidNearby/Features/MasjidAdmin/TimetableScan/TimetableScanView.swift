@@ -5,6 +5,7 @@ struct TimetableScanView: View {
     @State private var viewModel: TimetableScanViewModel
     @State private var photo: PhotosPickerItem?
     @State private var editing: ScannedDaySelection?
+    @State private var isShowingCamera = false
 
     init(viewModel: TimetableScanViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -12,7 +13,7 @@ struct TimetableScanView: View {
 
     var body: some View {
         Form {
-            TimetableScanPhotoSection(viewModel: viewModel, photo: $photo)
+            TimetableScanPhotoSection(viewModel: viewModel, photo: $photo, isShowingCamera: $isShowingCamera)
             if viewModel.hasResults {
                 TimetableScanSettingsSection(viewModel: viewModel)
                 TimetableScanDaysSection(viewModel: viewModel, editing: $editing)
@@ -33,6 +34,9 @@ struct TimetableScanView: View {
         .onChange(of: photo) { _, item in
             guard let item else { return }
             Task { await scan(item) }
+        }
+        .fullScreenCover(isPresented: $isShowingCamera) {
+            CameraView(viewModel: viewModel.makeCameraViewModel(onDismiss: { isShowingCamera = false }))
         }
         .sheet(item: $editing) { selection in
             if let index = viewModel.days.firstIndex(where: { $0.id == selection.id }) {

@@ -12,11 +12,28 @@ final class MasjidPhotoViewModel {
 
     private let repository: any MasjidRepository
     private let photoStore: any MasjidPhotoStore
+    private let camera: any CameraCapturing
 
-    init(masjid: Masjid, repository: any MasjidRepository, photoStore: any MasjidPhotoStore) {
+    init(masjid: Masjid,
+         repository: any MasjidRepository,
+         photoStore: any MasjidPhotoStore,
+         camera: any CameraCapturing = CameraService()) {
         self.masjid = masjid
         self.repository = repository
         self.photoStore = photoStore
+        self.camera = camera
+    }
+
+    /// The camera screen for photographing the masjid. A photo taken there is uploaded
+    /// like one chosen from the library.
+    func makeCameraViewModel(onDismiss: @escaping @MainActor () -> Void) -> CameraViewModel {
+        let cameraViewModel = CameraViewModel(mode: .masjidPhoto, camera: camera)
+        cameraViewModel.onUsePhoto = { [weak self] data in
+            onDismiss()
+            Task { await self?.upload(imageData: data) }
+        }
+        cameraViewModel.onCancel = onDismiss
+        return cameraViewModel
     }
 
     var hasPhoto: Bool { masjid.photoURL != nil }

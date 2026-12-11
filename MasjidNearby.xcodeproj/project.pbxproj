@@ -340,6 +340,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/MasjidNearby-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Masjid Nearby";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Masjid Nearby uses the camera to take photos of your masjid and its printed prayer timetable.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Masjid Nearby uses your location to show masjids and prayer times near you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -377,6 +378,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/MasjidNearby-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Masjid Nearby";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Masjid Nearby uses the camera to take photos of your masjid and its printed prayer timetable.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Masjid Nearby uses your location to show masjids and prayer times near you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

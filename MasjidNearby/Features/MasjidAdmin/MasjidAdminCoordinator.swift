@@ -69,7 +69,8 @@ final class MasjidAdminCoordinator {
             masjid: masjid,
             repository: dependencies.masjidRepository,
             calculator: dependencies.prayerTimeCalculator,
-            recognizer: dependencies.textRecognizer
+            recognizer: dependencies.textRecognizer,
+            camera: dependencies.camera
         )
         viewModel.onFinished = { [weak self] in
             self?.path.removeAll()
@@ -81,7 +82,8 @@ final class MasjidAdminCoordinator {
         let viewModel = MasjidPhotoViewModel(
             masjid: masjid,
             repository: dependencies.masjidRepository,
-            photoStore: dependencies.photoStore
+            photoStore: dependencies.photoStore,
+            camera: dependencies.camera
         )
         // Stay on the photo screen so the admin sees the result; just keep home up to date.
         viewModel.onSaved = { [weak self] masjid in

@@ -61,11 +61,13 @@ final class TimetableScanViewModel {
     private let repository: any MasjidRepository
     private let calculator: any PrayerTimeCalculator
     private let recognizer: any TextRecognizer
+    private let camera: any CameraCapturing
 
     init(masjid: Masjid,
          repository: any MasjidRepository,
          calculator: any PrayerTimeCalculator,
          recognizer: any TextRecognizer,
+         camera: any CameraCapturing = CameraService(),
          now: Date = Date()) {
         let timeZone = masjid.timeZone ?? .current
         var months: [CalendarDay] = []
@@ -80,6 +82,7 @@ final class TimetableScanViewModel {
         self.repository = repository
         self.calculator = calculator
         self.recognizer = recognizer
+        self.camera = camera
         storedMonth = months[0]
     }
 
@@ -205,6 +208,18 @@ final class TimetableScanViewModel {
 
     func finish() {
         onFinished?()
+    }
+
+    /// The camera screen for photographing the timetable. A photo taken there is scanned
+    /// like one chosen from the library.
+    func makeCameraViewModel(onDismiss: @escaping @MainActor () -> Void) -> CameraViewModel {
+        let cameraViewModel = CameraViewModel(mode: .timetable, camera: camera)
+        cameraViewModel.onUsePhoto = { [weak self] data in
+            onDismiss()
+            Task { await self?.scan(imageData: data) }
+        }
+        cameraViewModel.onCancel = onDismiss
+        return cameraViewModel
     }
 
     // MARK: - Formatting

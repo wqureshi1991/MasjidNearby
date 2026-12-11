@@ -11,6 +11,7 @@ struct AppDependencies: Sendable {
     let offlineStore: any OfflineStore
     let textRecognizer: any TextRecognizer
     let photoStore: any MasjidPhotoStore
+    let camera: any CameraCapturing
     let notificationScheduler: any NotificationScheduler
     let alertSettingsStore: any PrayerAlertSettingsStore
 
@@ -22,6 +23,7 @@ struct AppDependencies: Sendable {
          offlineStore: any OfflineStore = InMemoryOfflineStore(),
          textRecognizer: any TextRecognizer = VisionTextRecognizer(),
          photoStore: any MasjidPhotoStore = LocalMasjidPhotoStore(),
+         camera: any CameraCapturing = CameraService(),
          notificationScheduler: any NotificationScheduler = MockNotificationScheduler(),
          alertSettingsStore: any PrayerAlertSettingsStore = InMemoryPrayerAlertSettingsStore()) {
         self.authService = authService
@@ -32,6 +34,7 @@ struct AppDependencies: Sendable {
         self.offlineStore = offlineStore
         self.textRecognizer = textRecognizer
         self.photoStore = photoStore
+        self.camera = camera
         self.notificationScheduler = notificationScheduler
         self.alertSettingsStore = alertSettingsStore
     }

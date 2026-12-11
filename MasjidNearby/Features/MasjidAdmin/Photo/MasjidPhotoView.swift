@@ -5,6 +5,7 @@ struct MasjidPhotoView: View {
     @State private var viewModel: MasjidPhotoViewModel
     @State private var photo: PhotosPickerItem?
     @State private var isConfirmingRemoval = false
+    @State private var isShowingCamera = false
 
     init(viewModel: MasjidPhotoViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -24,6 +25,9 @@ struct MasjidPhotoView: View {
             }
 
             Section {
+                Button("Take Photo", systemImage: "camera") {
+                    isShowingCamera = true
+                }
                 PhotosPicker(selection: $photo, matching: .images) {
                     Label(pickerTitle, systemImage: "photo.on.rectangle")
                 }
@@ -55,6 +59,9 @@ struct MasjidPhotoView: View {
         .onChange(of: photo) { _, item in
             guard let item else { return }
             Task { await upload(item) }
+        }
+        .fullScreenCover(isPresented: $isShowingCamera) {
+            CameraView(viewModel: viewModel.makeCameraViewModel(onDismiss: { isShowingCamera = false }))
         }
         .confirmationDialog("Remove this photo?", isPresented: $isConfirmingRemoval, titleVisibility: .visible) {
             Button("Remove Photo", role: .destructive) {
