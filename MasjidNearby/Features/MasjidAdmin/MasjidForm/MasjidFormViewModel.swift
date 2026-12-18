@@ -36,6 +36,19 @@ final class MasjidFormViewModel {
         }
     }
 
+    /// "None", "+1 day" or "−2 days".
+    var hijriAdjustmentText: String {
+        let days = draft.hijriAdjustment
+        guard days != 0 else { return "None" }
+        return "\(days > 0 ? "+" : "−")\(abs(days)) \(abs(days) == 1 ? "day" : "days")"
+    }
+
+    /// Today's Hijri date with the adjustment, so the admin can match their masjid's announcement.
+    var hijriPreview: String {
+        let timeZone = TimeZone(identifier: draft.timeZoneIdentifier) ?? .current
+        return HijriDate(CalendarDay(date: Date(), in: timeZone), adjustment: draft.hijriAdjustment).formatted()
+    }
+
     var title: String {
         switch mode {
         case .create: "Register Masjid"

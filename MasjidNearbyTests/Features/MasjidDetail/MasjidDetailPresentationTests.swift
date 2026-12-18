@@ -40,4 +40,16 @@ struct MasjidDetailPresentationTests {
                                                             isNext: false)
         #expect(dhuhr.hasSuffix(", no iqamah time"))
     }
+
+    @Test func showsTodaysGregorianAndHijriDates() {
+        let viewModel = MasjidDetailViewModel(
+            masjid: Fixtures.masjid(isVerified: true),
+            distanceMeters: nil,
+            repository: MockMasjidRepository(),
+            calculator: MockPrayerTimeCalculator(result: .success(Fixtures.times(on: "2026-12-18"))),
+            now: { Fixtures.day("2026-12-18").startOfDayUTC.addingTimeInterval(20 * 3_600) }
+        )
+        #expect(viewModel.todayDateText.contains(" · "))
+        #expect(viewModel.todayDateText.contains("1448"))
+    }
 }

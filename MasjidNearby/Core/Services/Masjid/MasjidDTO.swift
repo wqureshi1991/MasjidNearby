@@ -23,6 +23,7 @@ enum MasjidDTO {
         static let createdAt = "createdAt"
         static let updatedAt = "updatedAt"
         static let photoURL = "photoURL"
+        static let hijriAdjustment = "hijriAdjustment"
     }
 
     /// The editable details of `masjid`.
@@ -45,6 +46,8 @@ enum MasjidDTO {
                 return entry
             },
         ]
+        // Always written, so setting it back to none replaces an earlier value.
+        data[Key.hijriAdjustment] = masjid.hijriAdjustment ?? 0
         if let photoURL = masjid.photoURL {
             data[Key.photoURL] = photoURL.absoluteString
         }
@@ -84,7 +87,10 @@ enum MasjidDTO {
             calculation: CalculationParameters(method: method, asrMadhab: madhab, highLatitudeRule: rule),
             jumuah: jumuah,
             isVerified: data[Key.verified] as? Bool ?? false,
-            photoURL: (data[Key.photoURL] as? String).flatMap { URL(string: $0) }
+            photoURL: (data[Key.photoURL] as? String).flatMap { URL(string: $0) },
+            hijriAdjustment: (data[Key.hijriAdjustment] as? Int)
+                .map { HijriDate.clampedAdjustment($0) }
+                .flatMap { $0 == 0 ? nil : $0 }
         )
     }
 }

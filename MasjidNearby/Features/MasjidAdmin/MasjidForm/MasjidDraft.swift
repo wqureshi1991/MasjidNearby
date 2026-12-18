@@ -10,6 +10,8 @@ struct MasjidDraft: Sendable, Equatable {
     var asrMadhab: AsrMadhab = .standard
     var highLatitudeRule: HighLatitudeRule = .middleOfNight
     var jumuah: [JumuahSlotDraft] = []
+    /// Days to shift the Hijri date by; 0 means none.
+    var hijriAdjustment = 0
 
     init() {}
 
@@ -22,6 +24,7 @@ struct MasjidDraft: Sendable, Equatable {
         asrMadhab = masjid.calculation.asrMadhab
         highLatitudeRule = masjid.calculation.highLatitudeRule
         jumuah = masjid.jumuah.map { JumuahSlotDraft($0) }
+        hijriAdjustment = masjid.hijriAdjustment ?? 0
     }
 
     var problems: [MasjidDraftProblem] {
@@ -52,7 +55,8 @@ struct MasjidDraft: Sendable, Equatable {
             timeZoneIdentifier: timeZoneIdentifier,
             calculation: calculation,
             jumuah: jumuah.map(\.slot).sorted { $0.khutbah < $1.khutbah },
-            isVerified: isVerified
+            isVerified: isVerified,
+            hijriAdjustment: hijriAdjustment == 0 ? nil : HijriDate.clampedAdjustment(hijriAdjustment)
         )
     }
 

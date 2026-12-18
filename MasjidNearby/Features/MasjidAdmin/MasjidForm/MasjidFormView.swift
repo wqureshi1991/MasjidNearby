@@ -68,10 +68,18 @@ struct MasjidFormView: View {
                         Text(rule.displayName).tag(rule)
                     }
                 }
+                Stepper(value: $viewModel.draft.hijriAdjustment, in: HijriDate.adjustmentRange) {
+                    VStack(alignment: .leading) {
+                        LabeledContent("Hijri date adjustment", value: viewModel.hijriAdjustmentText)
+                        Text("Today: \(viewModel.hijriPreview)")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
             } header: {
                 Text("Prayer Time Settings")
             } footer: {
-                Text("Used to calculate times on days you haven't published. All times are in this time zone.")
+                Text("Used to calculate times on days you haven't published. All times are in this time zone. Adjust the Hijri date if your masjid follows its own moon sighting.")
             }
 
             Section {

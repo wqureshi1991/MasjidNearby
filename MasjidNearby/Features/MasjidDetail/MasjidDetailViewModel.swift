@@ -139,6 +139,16 @@ final class MasjidDetailViewModel {
     }
 
     /// "5:42 AM" for an instant, in the masjid's time zone and the user's locale.
+    /// Today's Gregorian and Hijri dates, e.g. "Friday, December 18 · Rajab 9, 1448 AH".
+    var todayDateText: String {
+        let today = schedule?.today.day ?? CalendarDay(date: now(), in: timeZone)
+        var style = Date.FormatStyle().weekday(.wide).month(.wide).day()
+        style.timeZone = .gmt
+        let gregorian = today.startOfDayUTC.addingTimeInterval(12 * 3_600).formatted(style)
+        let hijri = HijriDate(today, adjustment: masjid.hijriAdjustment ?? 0).formatted()
+        return "\(gregorian) · \(hijri)"
+    }
+
     func formatted(_ date: Date) -> String {
         var style = Date.FormatStyle(date: .omitted, time: .shortened)
         style.timeZone = timeZone

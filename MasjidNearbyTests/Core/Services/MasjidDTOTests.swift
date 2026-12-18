@@ -68,4 +68,26 @@ struct MasjidDTOTests {
         #expect(try MasjidDTO.masjid(id: "m1", data: data) == masjid)
         #expect(MasjidDTO.data(for: Fixtures.masjid())[MasjidDTO.Key.photoURL] == nil)
     }
+
+    @Test func roundTripsTheHijriAdjustment() throws {
+        var masjid = Fixtures.masjid(isVerified: true)
+        masjid.hijriAdjustment = 1
+        var data = MasjidDTO.data(for: masjid)
+        data[MasjidDTO.Key.verified] = true
+        #expect(try MasjidDTO.masjid(id: "m1", data: data) == masjid)
+
+        // None is written as 0, so clearing it replaces an earlier value, and read back as nil.
+        #expect(MasjidDTO.data(for: Fixtures.masjid())[MasjidDTO.Key.hijriAdjustment] as? Int == 0)
+        data[MasjidDTO.Key.hijriAdjustment] = 0
+        #expect(try MasjidDTO.masjid(id: "m1", data: data).hijriAdjustment == nil)
+        data[MasjidDTO.Key.hijriAdjustment] = 7
+        #expect(try MasjidDTO.masjid(id: "m1", data: data).hijriAdjustment == 2)
+    }
+
+    @Test func masjidsSavedBeforeTheAdjustmentStillLoad() throws {
+        // Saved favorites are stored as JSON; a nil adjustment isn't written at all.
+        let json = try JSONEncoder().encode(Fixtures.masjid())
+        #expect(!String(decoding: json, as: UTF8.self).contains("hijriAdjustment"))
+        #expect(try JSONDecoder().decode(Masjid.self, from: json).hijriAdjustment == nil)
+    }
 }

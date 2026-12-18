@@ -14,6 +14,9 @@ struct MasjidDetailHeaderSection: View {
                     .font(.title3.bold())
                 Text(viewModel.masjid.address)
                     .foregroundStyle(.secondary)
+                Text(viewModel.todayDateText)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 if let distance = viewModel.formattedDistance {
                     Text("\(distance) away")
                         .font(.subheadline)
